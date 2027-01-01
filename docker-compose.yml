@@ -1,0 +1,11 @@
+services:
+  llm-guardrails-observability:
+    build: .
+    image: llm-guardrails-observability:latest
+    ports:
+      - "8000:8000"
+    environment:
+      LLM_GUARDRAILS_OBSERVABILITY_HOST: "0.0.0.0"
+      LLM_GUARDRAILS_OBSERVABILITY_PORT: "8000"
+      LLM_GUARDRAILS_OBSERVABILITY_LOG_LEVEL: "INFO"
+    restart: unless-stopped
